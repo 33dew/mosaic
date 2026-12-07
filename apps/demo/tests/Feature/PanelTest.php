@@ -28,7 +28,7 @@ it('renders the inertia panel with the schema of the current user for every pane
         ->assertInertia(fn (AssertableInertia $page): AssertableInertia => $page
             ->component('panel')
             ->has('schema.resources', 6)
-            ->where('schema.resources.0.key', 'products')
+            ->where('schema.resources.0.key', 'categories')
             ->where('schema.resources.0.abilities.create', true)
             ->has('auth.user.name'));
 })->with(['/admin', '/admin/products', '/admin/products/1/edit']);

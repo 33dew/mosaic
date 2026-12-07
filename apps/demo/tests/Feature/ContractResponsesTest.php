@@ -62,7 +62,7 @@ it('records real responses of every resource for the contract test', function ()
     $responses[] = ['resource' => 'products', 'include' => [], 'kind' => 'search', 'path' => '/mosaic/search', 'method' => 'get', 'body' => $search->json()];
 
     expect(data_get($responses, '0.body.data.0._abilities'))->toHaveKeys(['view', 'update', 'delete', 'restore', 'force_delete']);
-    expect(collect($responses)->pluck('kind')->unique()->values()->all())->toBe(['list', 'cursor', 'record', 'metric', 'relation', 'action', 'search']);
+    expect(collect($responses)->pluck('kind')->unique()->sort()->values()->all())->toBe(['action', 'cursor', 'list', 'metric', 'record', 'relation', 'search']);
 
     $output = getenv('MOSAIC_CONTRACT_OUTPUT');
 

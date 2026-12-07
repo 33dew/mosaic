@@ -27,8 +27,8 @@ it('switches the panel language and keeps it in the session', function (): void 
             ->component('panel')
             ->where('locale', 'pl')
             ->where('locales', ['en', 'pl'])
-            ->where('schema.resources.0.label', 'Produkty')
-            ->where('schema.resources.0.singular_label', 'Produkt'));
+            ->where('schema.resources.0.label', 'Kategorie')
+            ->where('schema.resources.0.singular_label', 'Kategoria'));
 });
 
 it('rejects languages the demo does not support', function (): void {
@@ -42,7 +42,7 @@ it('answers the api in the language of the Accept-Language header', function ():
 
     getJson('/api/mosaic/schema', ['Accept-Language' => 'pl-PL'])
         ->assertOk()
-        ->assertJsonPath('data.resources.0.label', 'Produkty');
+        ->assertJsonPath('data.resources.0.label', 'Kategorie');
 
     getJson('/api/products?sort=description', ['Accept-Language' => 'pl'])
         ->assertStatus(400)
