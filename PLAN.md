@@ -449,4 +449,4 @@ Wyróżnik: jedna definicja daje jednocześnie publiczne API, kontrakt (OpenAPI 
 - [x] Starter kit (Laravel + Mosaic + panel)
 - [ ] Demo na aiodeploy
 - [x] Changesets, CHANGELOG i workflow wydania
-- [ ] Publikacja `mosaickit/laravel` na Packagist i `@mosaickit/*` na npm (wymaga repozytorium na GitHubie, `NPM_TOKEN`, repozytorium `mosaic-laravel` z kluczem i rejestracji w Packagist)
+- [x] Publikacja `mosaickit/laravel` na Packagist i `@mosaickit/*` na npm (1.0.0, 7.12.2026)

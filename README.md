@@ -2,9 +2,15 @@
 
 **Declarative REST API, typed contract and admin panel for Laravel, from a single resource definition.**
 
+[![Packagist](https://img.shields.io/packagist/v/mosaickit/laravel)](https://packagist.org/packages/mosaickit/laravel)
+[![npm](https://img.shields.io/npm/v/@mosaickit/react)](https://www.npmjs.com/package/@mosaickit/react)
+[![CI](https://github.com/33dew/mosaic/actions/workflows/ci.yml/badge.svg)](https://github.com/33dew/mosaic/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-> Status: early development. The API described below is the target design and is not released yet.
+```sh
+composer require mosaickit/laravel
+npm install @mosaickit/client @mosaickit/react
+```
 
 Describe a model once, as a PHP `Resource` with fields, filters and actions. Mosaic turns it into a REST API with validation, authorization and pagination, a schema endpoint with OpenAPI 3.1 and generated TypeScript types, and an optional React admin panel built on [Tessera](https://github.com/33dew/tessera).
 
