@@ -1,0 +1,270 @@
+.mosaic-panel {
+  min-block-size: 100dvh;
+}
+
+.mosaic-brand {
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+}
+
+.mosaic-main {
+  padding: var(--ts-space-6, 24px);
+  max-inline-size: 1440px;
+}
+
+.mosaic-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ts-space-4, 16px);
+}
+
+.mosaic-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ts-space-3, 12px);
+}
+
+.mosaic-toolbar,
+.mosaic-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ts-space-2, 8px);
+}
+
+.mosaic-toolbar-select {
+  inline-size: 12rem;
+}
+
+.mosaic-card {
+  padding: var(--ts-space-5, 20px);
+}
+
+.mosaic-card > a {
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.mosaic-card > a:hover {
+  text-decoration: underline;
+}
+
+.mosaic-fields {
+  display: grid;
+  gap: var(--ts-space-4, 16px);
+  max-inline-size: 720px;
+}
+
+.mosaic-relation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ts-space-3, 12px);
+  margin-block-start: var(--ts-space-4, 16px);
+}
+
+.mosaic-morph,
+.mosaic-file {
+  display: grid;
+  gap: var(--ts-space-2, 8px);
+}
+
+.mosaic-thumbnail {
+  block-size: 32px;
+  inline-size: 32px;
+  object-fit: cover;
+  border-radius: var(--ts-radius-sm, 4px);
+}
+
+.mosaic-home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--ts-space-3, 12px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.mosaic-loading {
+  padding: var(--ts-space-6, 24px);
+}
+
+.mosaic-metrics {
+  display: grid;
+  gap: var(--ts-space-3, 12px);
+}
+
+.mosaic-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--ts-space-3, 12px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.mosaic-metric-grid > li {
+  display: grid;
+}
+
+.mosaic-metric-range {
+  inline-size: 8.5rem;
+  flex: none;
+}
+
+.mosaic-metric-partition {
+  display: grid;
+  align-content: start;
+  gap: var(--ts-space-3, 12px);
+  padding: var(--ts-space-4, 16px);
+}
+
+.mosaic-metric-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ts-space-2, 8px);
+}
+
+.mosaic-metric-title {
+  font-size: var(--ts-text-sm, 0.875rem);
+  color: var(--ts-text-muted);
+}
+
+.mosaic-metric-empty {
+  margin: 0;
+  color: var(--ts-text-muted);
+}
+
+.mosaic-partition {
+  display: grid;
+  gap: var(--ts-space-2, 8px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.mosaic-partition-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--ts-space-1, 4px) var(--ts-space-2, 8px);
+  font-size: var(--ts-text-sm, 0.875rem);
+}
+
+.mosaic-partition-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.mosaic-partition-bar {
+  grid-column: 1 / -1;
+  block-size: 4px;
+  border-radius: var(--ts-radius-full);
+  background: var(--ts-surface-sunken);
+  overflow: hidden;
+}
+
+.mosaic-partition-bar > span {
+  display: block;
+  block-size: 100%;
+  background: var(--ts-data-1);
+}
+
+.mosaic-auth {
+  display: grid;
+  place-items: center;
+  min-block-size: 100vh;
+  padding: var(--ts-space-4, 16px);
+  background: var(--ts-bg);
+  color: var(--ts-text);
+}
+
+.mosaic-auth-card {
+  display: grid;
+  gap: var(--ts-space-4, 16px);
+  inline-size: min(24rem, 100%);
+  padding: var(--ts-space-6, 24px);
+}
+
+.mosaic-auth-brand {
+  font-weight: 600;
+}
+
+.mosaic-auth-description,
+.mosaic-account-description {
+  margin: 0;
+  color: var(--ts-text-muted);
+  font-size: var(--ts-text-sm);
+}
+
+.mosaic-auth-form {
+  display: grid;
+  gap: var(--ts-space-4, 16px);
+}
+
+.mosaic-auth-error {
+  margin: 0;
+  color: var(--ts-danger-text);
+}
+
+.mosaic-auth-status {
+  margin: 0;
+  color: var(--ts-success-text);
+}
+
+.mosaic-auth-footer {
+  display: flex;
+  justify-content: center;
+}
+
+.mosaic-account-section {
+  display: grid;
+  gap: var(--ts-space-4, 16px);
+  max-inline-size: 40rem;
+}
+
+.mosaic-account-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ts-space-3, 12px);
+}
+
+.mosaic-account-form {
+  max-inline-size: 24rem;
+}
+
+.mosaic-two-factor-setup {
+  display: grid;
+  gap: var(--ts-space-3, 12px);
+}
+
+.mosaic-two-factor-setup p,
+.mosaic-recovery-codes p {
+  margin: 0;
+  font-size: var(--ts-text-sm);
+}
+
+.mosaic-two-factor-qr {
+  padding: var(--ts-space-2, 8px);
+  border-radius: var(--ts-radius-md);
+  background: #fff;
+}
+
+.mosaic-recovery-codes ul {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: var(--ts-space-1, 4px) var(--ts-space-6, 24px);
+  padding: var(--ts-space-3, 12px);
+  margin: var(--ts-space-2, 8px) 0 0;
+  border-radius: var(--ts-radius-md);
+  background: var(--ts-surface-sunken);
+  list-style: none;
+}
+
+.mosaic-appearance {
+  display: inline-flex;
+  inline-size: 8.5rem;
+}

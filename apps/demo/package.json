@@ -1,0 +1,31 @@
+{
+  "name": "mosaic-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "contract": "node contract/run.ts",
+    "typecheck": "tsc -p contract && tsc -p .",
+    "e2e": "vite build && playwright test"
+  },
+  "devDependencies": {
+    "@inertiajs/react": "^3.11.0",
+    "@mosaickit/client": "workspace:^",
+    "@mosaickit/react": "workspace:^",
+    "@playwright/test": "^1.65.2",
+    "@seriousme/openapi-schema-validator": "^2.12.0",
+    "@tanstack/react-query": "^5.108.5",
+    "@tesseraui/react": "^1.0.1",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "ajv": "^8.20.0",
+    "laravel-vite-plugin": "^3.2.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

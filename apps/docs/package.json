@@ -1,0 +1,19 @@
+{
+  "name": "mosaic-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro sync && tsc --noEmit"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.2",
+    "@tesseraui/tokens": "^1.0.0",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "Created at": "Utworzono",
+  "Email": "E-mail",
+  "ID": "ID",
+  "Name": "Imię i nazwisko",
+  "Password": "Hasło",
+  "The :attribute must be at least :length characters.": "Pole :attribute musi mieć co najmniej :length znaków.",
+  "The provided password does not match your current password.": "Podane hasło nie zgadza się z obecnym hasłem.",
+  "The provided password was incorrect.": "Podane hasło jest nieprawidłowe.",
+  "The provided two factor authentication code was invalid.": "Kod uwierzytelniający jest nieprawidłowy.",
+  "The provided two factor recovery code was invalid.": "Kod odzyskiwania jest nieprawidłowy.",
+  "User": "Użytkownik",
+  "Users": "Użytkownicy"
+}

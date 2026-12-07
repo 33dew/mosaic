@@ -1,0 +1,36 @@
+{
+  "name": "mosaic",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm run \"/^dev:/\"",
+    "dev:demo": "php apps/demo/artisan serve",
+    "dev:assets": "pnpm --filter mosaic-demo dev",
+    "dev:packages": "pnpm --parallel --filter \"./packages/*\" dev",
+    "build": "pnpm -r build",
+    "lint": "biome check .",
+    "fix": "biome check --write . && pnpm php:fix",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "check": "pnpm check:js && pnpm check:php && pnpm contract",
+    "check:js": "pnpm lint && pnpm typecheck && pnpm test",
+    "check:php": "composer --working-dir=packages/laravel check && composer --working-dir=apps/demo check && composer --working-dir=apps/starter check",
+    "php:fix": "composer --working-dir=packages/laravel fix && composer --working-dir=apps/demo fix && composer --working-dir=apps/starter fix",
+    "demo:fresh": "php apps/demo/artisan migrate:fresh --seed",
+    "contract": "pnpm --filter mosaic-demo contract",
+    "e2e": "pnpm --filter mosaic-demo e2e && pnpm --filter mosaic-starter e2e",
+    "docs": "pnpm --filter mosaic-docs dev",
+    "changeset": "changeset",
+    "version-packages": "changeset version && pnpm install --lockfile-only",
+    "release": "pnpm --filter \"./packages/*\" build && changeset publish"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@changesets/cli": "^3.1.0",
+    "typescript": "^7.0.2"
+  }
+}

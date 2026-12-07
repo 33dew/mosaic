@@ -1,0 +1,13 @@
+:root {
+  --sl-color-accent-low: var(--ts-accent-3);
+  --sl-color-accent: var(--ts-accent-9);
+  --sl-color-accent-high: var(--ts-accent-11);
+  --sl-font: var(--ts-font-ui);
+  --sl-font-mono: var(--ts-font-mono);
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: var(--ts-accent-3);
+  --sl-color-accent: var(--ts-accent-9);
+  --sl-color-accent-high: var(--ts-accent-11);
+}

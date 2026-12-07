@@ -1,0 +1,12 @@
+<?php
+
+use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\PanelController;
+use Illuminate\Support\Facades\Route;
+
+Route::view('/', 'welcome');
+Route::post('/locale', LocaleController::class)->name('locale');
+
+Route::middleware('auth')->group(function (): void {
+    Route::get('/admin/{path?}', PanelController::class)->where('path', '.*')->name('admin');
+});
