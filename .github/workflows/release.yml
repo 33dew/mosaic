@@ -39,14 +39,19 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: "true"
-      - if: steps.changesets.outputs.published == 'true'
+      - if: steps.changesets.outputs.hasChangesets == 'false'
+        run: git push origin --tags
+      - if: steps.changesets.outputs.hasChangesets == 'false'
         uses: webfactory/ssh-agent@v0.9.1
         with:
           ssh-private-key: ${{ secrets.MOSAIC_LARAVEL_DEPLOY_KEY }}
-      - if: steps.changesets.outputs.published == 'true'
+      - if: steps.changesets.outputs.hasChangesets == 'false'
         run: |
           version=$(node -p "require('./packages/laravel/package.json').version")
+          remote=git@github.com:33dew/mosaic-laravel.git
           git subtree split --prefix=packages/laravel -b laravel-split
-          git push git@github.com:33dew/mosaic-laravel.git laravel-split:main
-          git tag "v${version}" laravel-split
-          git push git@github.com:33dew/mosaic-laravel.git "v${version}"
+          git push "$remote" laravel-split:main
+          if [ "$version" != "0.0.0" ] && ! git ls-remote --exit-code --tags "$remote" "refs/tags/v${version}" > /dev/null; then
+            git tag "v${version}" laravel-split
+            git push "$remote" "v${version}"
+          fi
