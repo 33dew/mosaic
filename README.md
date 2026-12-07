@@ -64,7 +64,7 @@ Guides and reference live in [`apps/docs`](apps/docs) and are published at https
 
 ## Starter kit
 
-[`apps/starter`](apps/starter) is a minimal Laravel 13 application with Mosaic, Fortify sign-in and the panel at `/admin`, ready to copy as the base of a new project. [`apps/demo`](apps/demo) is a larger shop example with relationships, actions, metrics and both panel modes.
+[`33dew/mosaic-starter`](https://github.com/33dew/mosaic-starter) is a minimal Laravel 13 application with Mosaic, Fortify sign-in and the panel at `/admin`, ready to use as a template for a new project. Its source lives in [`apps/starter`](apps/starter) and is synced on every release. [`apps/demo`](apps/demo) is a larger shop example with relationships, actions, metrics and both panel modes.
 
 ## Development
 

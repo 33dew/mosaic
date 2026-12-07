@@ -17,6 +17,8 @@ jobs:
   release:
     if: github.repository == '33dew/mosaic'
     runs-on: ubuntu-24.04
+    env:
+      SYNC_STARTER: ${{ secrets.MOSAIC_STARTER_DEPLOY_KEY != '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,3 +55,21 @@ jobs:
             git tag "v${version}" laravel-split
             git push "$remote" "v${version}"
           fi
+      - if: steps.changesets.outputs.hasChangesets == 'false' && env.SYNC_STARTER == 'true'
+        env:
+          STARTER_DEPLOY_KEY: ${{ secrets.MOSAIC_STARTER_DEPLOY_KEY }}
+        run: |
+          key="$RUNNER_TEMP/starter_deploy_key"
+          printf '%s\n' "$STARTER_DEPLOY_KEY" > "$key"
+          chmod 600 "$key"
+          export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+          version=$(node -p "require('./packages/laravel/package.json').version")
+          git clone git@github.com:33dew/mosaic-starter.git "$RUNNER_TEMP/starter"
+          node apps/starter/export/export.ts "$RUNNER_TEMP/starter"
+          cd "$RUNNER_TEMP/starter"
+          git add -A
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "chore/sync: mosaic ${version}"
+          git push origin HEAD:main

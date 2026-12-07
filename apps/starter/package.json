@@ -5,8 +5,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "typecheck": "tsc -p .",
-    "e2e": "vite build && playwright test"
+    "typecheck": "tsc -p . && tsc -p export",
+    "e2e": "vite build && playwright test",
+    "export": "node export/export.ts"
   },
   "devDependencies": {
     "@inertiajs/react": "^3.11.0",
