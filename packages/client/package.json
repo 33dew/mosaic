@@ -1,6 +1,6 @@
 {
   "name": "@mosaickit/client",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Typed API client for Mosaic resources, generated from the Mosaic schema.",
   "keywords": [
     "mosaic",
