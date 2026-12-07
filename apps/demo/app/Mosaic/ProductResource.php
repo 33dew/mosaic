@@ -13,6 +13,7 @@ use Mosaic\Fields\HasMany;
 use Mosaic\Fields\Id;
 use Mosaic\Fields\Image;
 use Mosaic\Fields\Markdown;
+use Mosaic\Fields\Money;
 use Mosaic\Fields\Number;
 use Mosaic\Fields\Text;
 use Mosaic\Metrics\Value;
@@ -33,7 +34,7 @@ class ProductResource extends Resource
             Text::make('sku', 'SKU')->required()->max(32)->unique()->searchable()->sortable()->filterable(),
             BelongsTo::make('category', CategoryResource::class)->required()->filterable()->searchable(),
             Markdown::make('description')->nullable()->hideFromIndex(),
-            Number::make('price')->integer()->required()->min(0)->sortable()->filterable(),
+            Money::make('price')->currency('EUR')->required()->min(0)->sortable()->filterable(),
             Number::make('stock')->integer()->min(0)->sortable()->filterable()->default(0),
             Boolean::make('is_active', 'Active')->filterable()->default(true),
             DateTime::make('published_at')->nullable()->sortable()->filterable(),

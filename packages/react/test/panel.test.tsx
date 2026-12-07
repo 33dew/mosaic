@@ -187,7 +187,7 @@ describe("MosaicPanel", () => {
 
     expect(await screen.findByRole("link", { name: "Hello Mosaic" })).toBeInTheDocument();
     expect(screen.getByRole("navigation", { name: "Menu główne" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Dodaj: post" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Dodaj" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Eksportuj CSV" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^Kolumny/ })).toBeInTheDocument();
     expect(screen.getByText(/^12\s500$/)).toBeInTheDocument();

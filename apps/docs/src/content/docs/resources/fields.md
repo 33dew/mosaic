@@ -21,12 +21,15 @@ The first argument is the model attribute, the optional second one the label (by
 | `Text`, `Email`, `Textarea`, `Markdown` | string | `eq`, `neq`, `in`, `nin`, `null`, `like` |
 | `Password` | never returned | none |
 | `Number` (`->integer()` for whole numbers) | number | `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `in`, `nin`, `null` |
+| `Money::make('price')->currency('EUR')` | integer in minor units (cents) | `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `in`, `nin`, `null` |
 | `Boolean` | boolean | `eq`, `null` |
 | `Enum::make('status', Status::class)` | backing value | `eq`, `neq`, `in`, `nin`, `null` |
 | `Date` | `Y-m-d` | `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `null` |
 | `DateTime` | ISO 8601 in UTC with `Z` | `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `null` |
 | `File`, `Image` | `{ path, url }` | `null` |
 | `BelongsTo`, `MorphTo`, `HasMany`, `BelongsToMany`, `MorphMany` | see [Relationships](../relationships/) | |
+
+`Money` stores and returns whole minor units, so `1999` is €19.99 and there are no rounding errors. `->decimals(0)` fits currencies without minor units such as JPY. The schema carries `currency` and `decimals`, the panel shows and edits amounts in the user's locale (`€19.99`, `19,99 €`), CSV exports write major units (`19.99`), and `min()`, `max()` and filters work in minor units. See [Money](../../recipes/money/).
 
 Enum labels come from a `label()` method on the enum case, otherwise from the case name (`InStock` → `In Stock`), and go through the translator.
 

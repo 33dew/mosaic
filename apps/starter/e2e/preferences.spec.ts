@@ -22,7 +22,7 @@ test("switches the panel and the sign-in page to Polish", async ({ page }) => {
     .click();
   await expect(page.getByRole("heading", { level: 1, name: "Użytkownicy" })).toBeVisible();
   await expect(page.getByRole("columnheader", { name: /Imię i nazwisko/ })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Dodaj: użytkownik" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Dodaj", exact: true })).toBeVisible();
 
   await page.getByRole("combobox", { name: "Język" }).click();
   await page.getByRole("option", { name: "English" }).click();

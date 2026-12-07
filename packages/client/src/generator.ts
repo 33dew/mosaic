@@ -130,6 +130,7 @@ class Generator {
         break;
       case "integer":
       case "number":
+      case "money":
         type = "number";
         break;
       case "boolean":

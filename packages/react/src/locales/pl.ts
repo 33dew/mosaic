@@ -83,7 +83,7 @@ export const plLabels: PanelLabels = {
   notFoundDescription: "Ta strona nie istnieje albo nie masz do niej dostępu.",
   loadError: "Nie udało się wczytać danych.",
   retry: "Spróbuj ponownie",
-  create: (singular) => `Dodaj: ${singular.toLocaleLowerCase("pl")}`,
+  create: () => "Dodaj",
   edit: "Edytuj",
   delete: "Usuń",
   restore: "Przywróć",

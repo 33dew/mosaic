@@ -11,6 +11,7 @@ import {
   Skeleton,
   ToastProvider,
   Topbar,
+  useSidebarState,
 } from "@tesseraui/react";
 import { type MouseEvent, type ReactElement, type ReactNode, useMemo, useState } from "react";
 import { AccountPage, useAccountUser } from "./account.tsx";
@@ -188,6 +189,13 @@ function PanelShell({
   const url = router.useUrl();
   const route = matchRoute(url, basePath);
   const active = "resource" in route ? route.resource : null;
+  const controls = (
+    <>
+      {topbarEnd}
+      {switcher}
+      <AccountMenu />
+    </>
+  );
 
   return (
     <Sidebar.Provider className="mosaic-panel">
@@ -206,7 +214,7 @@ function PanelShell({
             ))}
           </Sidebar.Section>
         </Sidebar.Content>
-        {sidebarFooter === undefined ? null : <Sidebar.Footer>{sidebarFooter}</Sidebar.Footer>}
+        <PanelSidebarFooter controls={controls}>{sidebarFooter}</PanelSidebarFooter>
       </Sidebar.Root>
       <Sidebar.Inset>
         <Topbar>
@@ -224,9 +232,7 @@ function PanelShell({
           />
           <Topbar.Spacer />
           <SearchPalette />
-          {topbarEnd}
-          {switcher}
-          <AccountMenu />
+          <TopbarControls controls={controls} />
         </Topbar>
         <main className="mosaic-main">
           <Page route={route} />
@@ -307,6 +313,31 @@ function Home(): ReactElement {
         ))}
       </ul>
     </section>
+  );
+}
+
+function TopbarControls({ controls }: { controls: ReactNode }): ReactNode {
+  const { mode } = useSidebarState();
+  return mode === "drawer" ? null : controls;
+}
+
+function PanelSidebarFooter({
+  children,
+  controls,
+}: {
+  children?: ReactNode;
+  controls: ReactNode;
+}): ReactElement | null {
+  const { mode } = useSidebarState();
+  const drawer = mode === "drawer";
+  if (children === undefined && !drawer) {
+    return null;
+  }
+  return (
+    <Sidebar.Footer>
+      {children}
+      {drawer ? <div className="mosaic-drawer-controls">{controls}</div> : null}
+    </Sidebar.Footer>
   );
 }
 

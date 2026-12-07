@@ -112,6 +112,11 @@ export const blogSchema: MosaicSchema = {
           ],
         }),
         field("views", "integer", { sortable: true, filters: ["gte", "lte"] }),
+        field("price", "money", {
+          nullable: true,
+          filters: ["gte", "lte"],
+          meta: { currency: "EUR", decimals: 2 },
+        }),
         field("internal_note", "text", { nullable: true, conditional: true }),
         field("author", "belongsTo", { required: true, resource: "users", filters: ["eq"] }),
         field("editor", "belongsTo", { nullable: true, resource: "users" }),

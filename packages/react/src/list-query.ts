@@ -17,6 +17,7 @@ import {
   type PaginationState,
   toISODate,
 } from "@tesseraui/react";
+import { moneyFormat, toMinorUnits } from "./money.ts";
 
 export type TrashedFilter = "without" | "with" | "only";
 
@@ -48,7 +49,7 @@ export type Condition = FilterCondition<MosaicFilterOperator>;
 
 const toMany = new Set(["hasMany", "belongsToMany", "morphMany"]);
 const textTypes = new Set(["text", "textarea", "markdown", "email"]);
-const numberTypes = new Set(["id", "integer", "number"]);
+const numberTypes = new Set(["id", "integer", "number", "money"]);
 const dateTypes = new Set(["date", "datetime"]);
 
 export function isToMany(field: MosaicFieldSchema): boolean {
@@ -115,7 +116,10 @@ export function isFilterable(field: MosaicFieldSchema): boolean {
 
 function rangeBound(field: MosaicFieldSchema, value: unknown): string | number | null {
   if (typeof value === "number") {
-    return Number.isFinite(value) ? value : null;
+    if (!Number.isFinite(value)) {
+      return null;
+    }
+    return field.type === "money" ? toMinorUnits(value, moneyFormat(field)) : value;
   }
   if (value instanceof Date) {
     return field.type === "date" ? toISODate(fromDate(value)) : value.toISOString();

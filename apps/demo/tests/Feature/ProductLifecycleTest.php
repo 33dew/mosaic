@@ -58,5 +58,5 @@ it('exports products as csv', function (): void {
         ->assertHeader('Content-Type', 'text/csv; charset=UTF-8')
         ->streamedContent();
 
-    expect($csv)->toBe("Name,SKU,Price\n\"Desk lamp\",DL-1,1500\n");
+    expect($csv)->toBe("Name,SKU,Price\n\"Desk lamp\",DL-1,15.00\n");
 });

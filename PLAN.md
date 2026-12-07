@@ -255,6 +255,14 @@ overrides:
 | `@changesets/cli ^3` | `devDependencies` roota | wersjonowanie, changelogi i publikacja paczek z monorepo; standard dla pnpm workspaces, brak własnych skryptów do podbijania wersji |
 | zależności `apps/starter` | `require` / `devDependencies` startera | te same wersje co w demo (Fortify, Inertia, Vite, Playwright); prywatna aplikacja, nie paczka |
 
+## Decyzje wersji 1.1
+
+| Temat | Decyzja |
+| --- | --- |
+| Pole `Money` | `Money::make('price')->currency('EUR')` (ISO 4217, domyślnie `USD`) i `->decimals(0..4)` (domyślnie 2); kolumna i JSON to liczba całkowita w jednostkach podrzędnych (grosze), więc bez błędów zaokrągleń i bez zmiany formatu odpowiedzi; walidacja `integer` plus `min()` / `max()` w jednostkach podrzędnych, filtry porównujące; typ `money` w schemacie z `meta: { currency, decimals }`, w OpenAPI `integer` z opisem waluty, w TS `number`; eksport CSV w jednostkach głównych (`19.99`); panel wyświetla i edytuje kwotę w walucie i locale użytkownika (`NumberField` z `formatOptions`), wysyła jednostki podrzędne, filtry zakresu przelicza tak samo |
+| Pasek górny na wąskich ekranach | w trybie `drawer` sidebara Tessery (`useSidebarState().mode`) zawartość `topbarEnd`, przełącznik motywu i linki konta trafiają do stopki szuflady nawigacji, a w pasku zostają przycisk menu, okruszki i wyszukiwarka |
+| Polska etykieta tworzenia | `Dodaj` zamiast `Dodaj: produkt`, bo odmiana zależy od rodzaju rzeczownika (`Dodaj produkt`, `Dodaj kategorię`), a schemat nie niesie form fleksyjnych; kontekst daje nagłówek listy i okruszki |
+
 
 Zasób `PostResource` ma `uriKey` `posts`. Trasy pod prefiksem z configu (`api` domyślnie):
 

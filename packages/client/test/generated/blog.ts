@@ -6,6 +6,7 @@ export interface Post {
   body?: string | null;
   status: "draft" | "published";
   views: number;
+  price: number | null;
   internal_note?: string | null;
   author: number;
   editor: number | null;
@@ -19,6 +20,7 @@ export interface PostCreate {
   body?: string | null;
   status?: "draft" | "published";
   views?: number;
+  price?: number | null;
   internal_note?: string | null;
   author: number;
   editor?: number | null;
@@ -31,6 +33,7 @@ export interface PostUpdate {
   body?: string | null;
   status?: "draft" | "published";
   views?: number;
+  price?: number | null;
   internal_note?: string | null;
   author?: number;
   editor?: number | null;
@@ -100,6 +103,7 @@ export type MosaicResources = {
       title: "eq" | "like";
       status: "eq" | "in";
       views: "gte" | "lte";
+      price: "gte" | "lte";
       author: "eq";
       tags: "eq" | "in";
     };

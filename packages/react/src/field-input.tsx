@@ -25,6 +25,7 @@ import { usePanel } from "./context.tsx";
 import { isFile, isRecord } from "./field-value.tsx";
 import type { PanelLabels } from "./labels.ts";
 import { type PanelRecord, recordTitle } from "./list-query.ts";
+import { moneyFormat, moneyFormatOptions, toMajorUnits, toMinorUnits } from "./money.ts";
 
 export type FormMode = "creation" | "update";
 
@@ -153,6 +154,22 @@ export function FieldInput({
         />
       );
       break;
+    case "money": {
+      const format = moneyFormat(field);
+      control = (
+        <NumberField
+          {...common}
+          locale={locale}
+          formatOptions={moneyFormatOptions(format)}
+          incrementLabel={labels.increase}
+          decrementLabel={labels.decrease}
+          value={typeof value === "number" ? toMajorUnits(value, format) : null}
+          step={1}
+          onValueChange={(next) => onChange(next === null ? null : toMinorUnits(next, format))}
+        />
+      );
+      break;
+    }
     case "boolean":
       control = (
         <Switch

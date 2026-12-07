@@ -5,6 +5,7 @@ namespace App\Mosaic;
 use App\Models\OrderItem;
 use Mosaic\Fields\BelongsTo;
 use Mosaic\Fields\Id;
+use Mosaic\Fields\Money;
 use Mosaic\Fields\Number;
 use Mosaic\Resource;
 
@@ -21,7 +22,7 @@ class OrderItemResource extends Resource
             BelongsTo::make('order', OrderResource::class)->required()->filterable(),
             BelongsTo::make('product', ProductResource::class)->required()->filterable(),
             Number::make('quantity')->integer()->required()->min(1)->sortable(),
-            Number::make('unit_price')->integer()->required()->min(0)->sortable(),
+            Money::make('unit_price')->currency('EUR')->required()->min(0)->sortable(),
         ];
     }
 }

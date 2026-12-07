@@ -4,6 +4,7 @@ import type { ReactElement, ReactNode } from "react";
 import { usePanel } from "./context.tsx";
 import { PanelLink } from "./link.tsx";
 import { type PanelRecord, recordTitle } from "./list-query.ts";
+import { formatMoney, moneyFormat } from "./money.ts";
 
 export function isRecord(value: unknown): value is PanelRecord {
   return (
@@ -104,6 +105,8 @@ export function FieldValue({ field, value }: FieldValueProps): ReactElement {
           {fileName(value)}
         </Link>
       );
+  } else if (field.type === "money" && typeof value === "number") {
+    content = formatMoney(value, moneyFormat(field), locale);
   } else if (typeof value === "number") {
     content = field.type === "id" ? String(value) : value.toLocaleString(locale);
   } else if (typeof value === "object") {

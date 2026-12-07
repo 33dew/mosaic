@@ -12,7 +12,7 @@ use Mosaic\Fields\DateTime;
 use Mosaic\Fields\Enum;
 use Mosaic\Fields\HasMany;
 use Mosaic\Fields\Id;
-use Mosaic\Fields\Number;
+use Mosaic\Fields\Money;
 use Mosaic\Fields\Text;
 use Mosaic\Fields\Textarea;
 use Mosaic\Metrics\Partition;
@@ -35,7 +35,7 @@ class OrderResource extends Resource
             Text::make('number')->required()->max(32)->unique()->searchable()->sortable(),
             BelongsTo::make('customer', CustomerResource::class)->required()->filterable()->searchable(),
             Enum::make('status', OrderStatus::class)->required()->filterable()->default(OrderStatus::Pending->value),
-            Number::make('total')->integer()->readonly()->sortable()->filterable(),
+            Money::make('total')->currency('EUR')->readonly()->sortable()->filterable(),
             Textarea::make('notes')->nullable()->max(2000)->hideFromIndex(),
             DateTime::make('placed_at')->required()->sortable()->filterable(),
             HasMany::make('items', OrderItemResource::class),

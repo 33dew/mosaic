@@ -45,4 +45,4 @@ The server must answer deep links such as `/admin/products/12/edit` with the SPA
 | `auth` | Fortify client for the account page and sign-out, see [Authentication](../authentication/) |
 | `locale` / `labels` | language and text overrides, see [Localization](../../advanced/localization/) |
 | `theme` / `appearance` / `appearanceSwitcher` | see [Theming](../theming/) |
-| `sidebarFooter` / `topbarEnd` | extra content in the sidebar footer and the top bar |
+| `sidebarFooter` / `topbarEnd` | extra content in the sidebar footer and the top bar; on narrow screens the top bar content, theme switcher and account links move into the navigation drawer |

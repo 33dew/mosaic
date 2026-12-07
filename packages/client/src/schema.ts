@@ -21,6 +21,7 @@ export type MosaicFieldType =
   | "password"
   | "integer"
   | "number"
+  | "money"
   | "boolean"
   | "date"
   | "datetime"

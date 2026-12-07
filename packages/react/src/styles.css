@@ -268,3 +268,10 @@
   display: inline-flex;
   inline-size: 8.5rem;
 }
+
+.mosaic-drawer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ts-space-2, 8px);
+}
